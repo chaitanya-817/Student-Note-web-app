@@ -1,0 +1,229 @@
+STUDYSHARE — IMPLEMENTATION NOTES
+==================================
+
+Project: Student-Note-web-app
+Reference design: Uploaded StudyShare dashboard and module architecture image.
+Implementation type: Responsive front-end prototype (HTML/CSS/vanilla JavaScript).
+
+1. WHAT IS INCLUDED
+-------------------
+- Responsive application shell with left navigation and mobile menu.
+- Dashboard with summary statistics, recent activity, notifications and subject shortcuts.
+- My Notes library with text search and subject filtering.
+- Add New resource form with title, subject, type, description, tags and optional file picker.
+- Browse & Search with keyword, subject and resource-type filters.
+- PYQs & Practicals filtered resource view.
+- Messages & Chat demo interface with local message composition.
+- Student profile workspace.
+- Light/dark theme toggle.
+- Browser localStorage persistence for notes created in the prototype.
+
+The interface follows the supplied design's information architecture: authentication/user entry,
+central dashboard, upload and categorize notes, explore/search, peer-to-peer chat, and profile.
+The current implementation intentionally provides a front-end demo. It does not include a real
+authentication provider, cloud file upload, shared database, authorization rules, or live chat.
+
+2. FILE STRUCTURE
+-----------------
+index.html
+  Semantic page structure, navigation, forms, dashboard and module containers.
+
+styles.css
+  Design tokens, layout, responsive breakpoints, cards, forms, chat, profile and dark theme.
+
+app.js
+  Demo data, view routing, filtering, note creation/deletion, local persistence and chat UI.
+
+IMPLEMENTATION_NOTES.txt
+  Architecture, pseudocode, logic, tool/language rationale and next steps.
+
+3. LANGUAGES AND TOOLS — WHY THEY ARE USED
+------------------------------------------
+HTML5
+  Used for semantic structure, accessible labels, navigation, forms, page sections and content.
+  It is the browser-native foundation and works without a framework or compilation step.
+
+CSS3
+  Used for visual design, spacing, typography, colors, cards, responsive layouts, hover states,
+  and the dark theme. CSS media queries adapt the sidebar and grids to smaller screens.
+
+JavaScript (ES6+)
+  Used for client-side interactions: switching modules, filtering resources, adding and deleting
+  notes, rendering cards, showing status messages and handling demo chat composition.
+
+Web Storage API (localStorage)
+  Used to persist note metadata between refreshes in the same browser. It is suitable for a
+  lightweight prototype only; it is not a secure multi-user database and does not sync devices.
+
+Git and GitHub
+  Used for version control, source hosting, reviewable commits and collaboration.
+
+Google Fonts (DM Sans)
+  Used for a consistent readable interface. A system sans-serif fallback is provided.
+
+Browser developer tools
+  Used to inspect responsive layouts, debug JavaScript and check browser console errors.
+
+4. CORE LOGIC
+-------------
+A. Navigation
+  1. User clicks a sidebar or call-to-action item.
+  2. Read its data-view key.
+  3. Hide all page sections.
+  4. Reveal the matching page section.
+  5. Update the active navigation state and breadcrumb title.
+  6. Re-render data-driven sections when required.
+
+B. Add resource
+  1. Prevent the form's default page submission.
+  2. Read title, subject, resource type, description and tags.
+  3. Validate that required fields are present.
+  4. Create a resource object with a unique timestamp-based ID.
+  5. Add it to the in-memory notes array.
+  6. Save the array to localStorage.
+  7. Re-render notes, browse and PYQ views.
+  8. Reset the form and show a confirmation toast.
+
+C. Search and filter
+  1. Read the search text and selected subject/type.
+  2. Normalize search text to lowercase.
+  3. Match the query against title, subject, type, description and owner.
+  4. Apply subject and resource-type constraints.
+  5. Render matching cards or a no-results message.
+
+D. Delete resource
+  1. Ask for confirmation.
+  2. Remove the selected ID from the notes array.
+  3. Persist the updated array.
+  4. Re-render all resource views.
+
+E. Theme
+  1. Toggle the dark class on the body.
+  2. CSS variables update the surface, text, border and background colors.
+
+5. PSEUDOCODE
+--------------
+START APPLICATION
+  notes <- LOAD localStorage("studyshare.notes.v1")
+  IF notes is missing or invalid THEN
+    notes <- starter sample resources
+  END IF
+  RENDER dashboard and resource modules
+  REGISTER event listeners
+END
+
+NAVIGATE(view)
+  FOR each page section
+    HIDE page section
+  END FOR
+  SHOW page section matching view
+  UPDATE active navigation and page title
+  IF view is data-driven THEN RENDER view
+END
+
+CREATE_NOTE(form)
+  PREVENT default submit
+  data <- READ form fields
+  IF data.title is empty OR data.subject is empty THEN
+    SHOW validation feedback
+    RETURN
+  END IF
+  note <- {
+    id: current timestamp,
+    title: data.title,
+    subject: data.subject,
+    type: data.type,
+    description: data.description,
+    tags: split data.tags by comma,
+    owner: current demo user,
+    date: "Just now"
+  }
+  ADD note to notes
+  SAVE notes to localStorage
+  RENDER all note views
+  RESET form
+  SHOW success feedback
+END
+
+SEARCH_NOTES(query, subject, type)
+  results <- notes
+  IF subject is not "all" THEN FILTER results by subject
+  IF type is not "all" THEN FILTER results by type
+  IF query is not empty THEN
+    FILTER results where normalized searchable fields contain query
+  END IF
+  RENDER results
+END
+
+DELETE_NOTE(noteId)
+  ASK user to confirm
+  IF confirmed THEN
+    REMOVE note where id equals noteId
+    SAVE notes to localStorage
+    RENDER all views
+  END IF
+END
+
+SEND_DEMO_MESSAGE(message)
+  IF trimmed message is empty THEN RETURN
+  APPEND message bubble to chat window
+  CLEAR message input
+END
+
+6. RECOMMENDED PRODUCTION ARCHITECTURE
+--------------------------------------
+For a real multi-student service, use:
+- Front end: React + TypeScript + Vite (component reuse, type safety and fast development).
+- Styling: CSS Modules or Tailwind CSS (consistent reusable styling).
+- Backend: Node.js + Express or Next.js server routes.
+- Database: PostgreSQL (users, resources, subjects, tags, saves and chat metadata).
+- Authentication: managed identity provider or secure server-side sessions; support email verification.
+- File storage: private object storage with signed upload/download URLs.
+- Real-time chat: WebSocket service or managed real-time provider.
+- Validation: Zod on the server and client; validate MIME type, size and authorization.
+- Testing: Vitest for unit tests and Playwright for end-to-end browser tests.
+- Deployment: Vercel/Netlify for static front end, or a managed Node host for the API.
+- CI: GitHub Actions for linting and tests.
+
+Do not trust client-side checks for access control. Enforce ownership and permissions on the server.
+Use password hashing (Argon2id or bcrypt), secure cookies, CSRF protections where relevant, rate
+limits, file scanning, upload limits and audit logs. Never store passwords or private file contents
+in localStorage. The file picker in this prototype does not upload or persist selected file bytes.
+
+7. DATA MODEL SUGGESTION
+------------------------
+User(id, display_name, email, password_hash, created_at)
+Subject(id, name)
+Resource(id, owner_id, subject_id, title, type, description, visibility, storage_key, created_at)
+Tag(id, name)
+ResourceTag(resource_id, tag_id)
+SavedResource(user_id, resource_id, created_at)
+Conversation(id, created_at)
+ConversationMember(conversation_id, user_id)
+Message(id, conversation_id, sender_id, body, created_at, read_at)
+
+Suggested access rule: a user can edit/delete their own resources; public resources can be read
+by authenticated students; private resources are visible only to their owner. Validate all rules
+on the server and use database transactions for multi-record updates.
+
+8. DEVELOPMENT CHECKLIST
+------------------------
+[ ] Decide authentication provider and account recovery flow.
+[ ] Build API endpoints and server-side validation.
+[ ] Replace localStorage with PostgreSQL-backed resource APIs.
+[ ] Implement real private/public file upload and download.
+[ ] Add real user profiles and saved-resource relations.
+[ ] Implement real-time conversations and message authorization.
+[ ] Add pagination, sorting, reporting and moderation.
+[ ] Add automated unit, integration and end-to-end tests.
+[ ] Add accessibility checks and production security review.
+[ ] Configure deployment environment variables and CI pipeline.
+
+9. RUN LOCALLY
+--------------
+No build step is required for this prototype. Open index.html in a modern browser, or run a
+static server from the project directory, for example:
+  python -m http.server 8000
+Then visit http://localhost:8000.
+
+For a real deployment, configure a backend and secure storage before enabling multi-user features.
