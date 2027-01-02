@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>StudyShare — Student Notes & Collaboration</title>
+  <meta name="description" content="Organize, discover and share student notes with StudyShare.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudyShare home"><span class="brand-mark">S</span><span>StudyShare</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-view="notes"><span>▤</span> My Notes</button>
+        <button class="nav-link" data-view="add"><span>＋</span> Add New</button>
+        <button class="nav-link" data-view="pyqs"><span>▧</span> PYQs & Practicals</button>
+        <button class="nav-link" data-view="browse"><span>⌕</span> Browse & Search</button>
+        <button class="nav-link" data-view="messages"><span>◌</span> Messages & Chat <i class="nav-dot"></i></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-view="profile"><span>♙</span> My Profile</button>
+        <button class="nav-link" id="theme-toggle"><span>◐</span> Toggle theme</button>
+        <div class="user-mini"><div class="avatar">AS</div><div><b>Aarav Singh</b><small>Student account</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Toggle menu">☰</button>
+        <div class="crumb"><span>Workspace</span><b>/</b><strong id="page-title">Dashboard</strong></div>
+        <div class="top-actions"><button class="icon-button" aria-label="Notifications" id="notification-button">♧<i></i></button><div class="avatar small">AS</div></div>
+      </header>
+
+      <section class="page" id="page-dashboard">
+        <div class="welcome-row"><div><div class="eyebrow">SATURDAY, JANUARY 2, 2027</div><h1>Good evening, Aarav <span>✦</span></h1><p>Ready to make today a productive learning day?</p></div><button class="primary" data-view="add">＋ Upload notes</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">▤</div><div><small>Notes uploaded</small><strong id="stat-notes">8</strong><em>Across all subjects</em></div><span class="stat-trend">↗</span></article>
+          <article class="stat-card"><div class="stat-icon purple">♡</div><div><small>Saved resources</small><strong>12</strong><em>In your library</em><span class="stat-trend">↗</span></div></article>
+          <article class="stat-card"><div class="stat-icon orange">☷</div><div><small>Study connections</small><strong>3</strong><em>Keep collaborating</em></div><span class="stat-trend">↗</span></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel activity-panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Your latest learning updates</p></div><button class="text-button" data-view="notes">View all →</button></div><div class="activity-list"><div class="activity-item"><span class="activity-bullet blue-bullet"></span><div><b>Data Structures — Unit 3</b><p>You uploaded a new set of lecture notes</p><small>Today · 10:42 AM</small></div><span class="file-type">PDF</span></div><div class="activity-item"><span class="activity-bullet purple-bullet"></span><div><b>Previous Year Questions</b><p>Saved a resource in Computer Science</p><small>Yesterday · 4:18 PM</small></div><span class="file-type">DOC</span></div><div class="activity-item"><span class="activity-bullet green-bullet"></span><div><b>Mathematics — Calculus</b><p>Updated your revision summary</p><small>Dec 30 · 6:05 PM</small></div><span class="file-type">PDF</span></div></div></section>
+          <section class="panel notifications"><div class="panel-heading"><div><h2>Notifications</h2><p>Stay in the loop</p></div><span class="unread">2 new</span></div><div class="notice"><span class="notice-icon">✦</span><div><b>New notes to explore</b><p>Fresh study material was added to your subjects.</p><small>1 hour ago</small></div></div><div class="notice"><span class="notice-icon amber">↗</span><div><b>Keep your workspace tidy</b><p>Add tags to make your notes easier to find.</p><small>Yesterday</small></div></div></section>
+        </div>
+        <div class="panel subjects-panel"><div class="panel-heading"><div><h2>Explore subjects</h2><p>Jump back into what you're studying</p></div><button class="text-button" data-view="browse">Explore all →</button></div><div class="subject-grid"><button class="subject-card" data-subject="Computer Science"><span class="subject-icon blue">⌘</span><span><b>Computer Science</b><small>24 resources</small></span><span class="arrow">↗</span></button><button class="subject-card" data-subject="Mathematics"><span class="subject-icon peach">∑</span><span><b>Mathematics</b><small>18 resources</small></span><span class="arrow">↗</span></button><button class="subject-card" data-subject="Physics"><span class="subject-icon violet">⚛</span><span><b>Physics</b><small>16 resources</small></span><span class="arrow">↗</span></button><button class="subject-card" data-subject="Chemistry"><span class="subject-icon mint">⚗</span><span><b>Chemistry</b><small>12 resources</small></span><span class="arrow">↗</span></button><button class="subject-card" data-subject="Economics"><span class="subject-icon gold">▥</span><span><b>Economics</b><small>9 resources</small></span><span class="arrow">↗</span></button><button class="subject-card" data-subject="Biology"><span class="subject-icon pink">♧</span><span><b>Biology</b><small>11 resources</small></span><span class="arrow">↗</span></button></div></div>
+      </section>
+
+      <section class="page hidden" id="page-notes"><div class="page-heading"><div><div class="eyebrow">YOUR LIBRARY</div><h1>My Notes</h1><p>All your uploaded study resources in one place.</p></div><button class="primary" data-view="add">＋ Add a note</button></div><div class="toolbar"><input id="notes-search" type="search" placeholder="Search your notes…"><select id="notes-filter"><option value="all">All subjects</option><option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Economics</option></select></div><div class="notes-grid" id="notes-grid"></div></section>
+
+      <section class="page hidden" id="page-add"><div class="page-heading"><div><div class="eyebrow">CONTRIBUTE TO YOUR LIBRARY</div><h1>Upload study material</h1><p>Keep your notes organized and easy to discover.</p></div></div><form class="panel upload-form" id="upload-form"><label>Title<input name="title" required maxlength="90" placeholder="e.g. Data Structures — Unit 3 Notes"></label><div class="form-row"><label>Subject<select name="subject" required><option value="">Select subject</option><option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Economics</option><option>Biology</option></select></label><label>Resource type<select name="type"><option>Lecture Notes</option><option>PYQs</option><option>Practical Materials</option><option>Assignments</option></select></label></div><label>Description<textarea name="description" rows="4" placeholder="What will other students learn from this resource?"></textarea></label><label>Tags<input name="tags" placeholder="e.g. revision, unit-3, exam-prep"></label><label class="file-drop"><span class="upload-symbol">⇧</span><b>Choose a file to attach</b><small>PDF, DOC, DOCX, PPT or image · Demo stores metadata only</small><input type="file" name="attachment" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg"></label><div class="form-actions"><span class="muted">Your resource is private in this local demo.</span><button class="primary" type="submit">Save resource →</button></div></form></section>
+
+      <section class="page hidden" id="page-browse"><div class="page-heading"><div><div class="eyebrow">LEARN TOGETHER</div><h1>Browse & Search</h1><p>Find notes, question papers and useful study material.</p></div></div><div class="search-hero"><span>⌕</span><input id="browse-search" type="search" placeholder="Search by title, subject or resource type…"><button class="primary" id="browse-search-button">Search</button></div><div class="filter-row"><select id="browse-subject"><option value="all">All subjects</option><option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Economics</option><option>Biology</option></select><select id="browse-type"><option value="all">All resource types</option><option>Lecture Notes</option><option>PYQs</option><option>Practical Materials</option><option>Assignments</option></select></div><div class="section-title"><h2>Community resources</h2><span class="muted" id="browse-count"></span></div><div class="notes-grid" id="browse-grid"></div></section>
+
+      <section class="page hidden" id="page-pyqs"><div class="page-heading"><div><div class="eyebrow">PRACTICE & PREPARE</div><h1>PYQs & Practicals</h1><p>Practice resources and practical materials shared by students.</p></div></div><div class="notes-grid" id="pyqs-grid"></div></section>
+
+      <section class="page hidden" id="page-messages"><div class="page-heading"><div><div class="eyebrow">STUDY TOGETHER</div><h1>Messages & Chat</h1><p>A simple local conversation demo. Real-time messaging needs a backend.</p></div></div><div class="chat-layout panel"><aside class="chat-list"><h3>Study contacts</h3><button class="chat-person active"><span class="avatar">PR</span><span><b>Priya Rao</b><small>Computer Science group</small></span><i class="online"></i></button><button class="chat-person"><span class="avatar lavender">RK</span><span><b>Rohan Kulkarni</b><small>Mathematics group</small></span></button><button class="chat-person"><span class="avatar peach">AM</span><span><b>Ananya Mehta</b><small>Physics group</small></span></button></aside><div class="chat-main"><div class="chat-header"><span class="avatar">PR</span><div><b>Priya Rao</b><small>Study partner · Demo conversation</small></div><span class="online-label">● Online (demo)</span></div><div class="chat-messages" id="chat-messages"><div class="message received">Hey! Have you started the Data Structures revision?<small>10:20 AM</small></div><div class="message sent">Yes, I uploaded my Unit 3 notes. Have a look!</div><div class="message received">Great, thanks for sharing. I'll check them out.</div></div><form class="chat-compose" id="chat-form"><input id="chat-input" placeholder="Write a message…" autocomplete="off"><button class="primary" type="submit">Send</button></form></div></div></section>
+
+      <section class="page hidden" id="page-profile"><div class="page-heading"><div><div class="eyebrow">YOUR ACCOUNT</div><h1>My Profile</h1><p>Manage your student workspace identity.</p></div></div><div class="panel profile-panel"><div class="profile-cover"></div><div class="profile-info"><div class="avatar profile-avatar">AS</div><h2>Aarav Singh</h2><p class="muted">@aarav_singh · Student</p><p>Sharing notes, learning together, and building better study habits.</p><div class="profile-tags"><span>Computer Science</span><span>Lecture Notes</span><span>PYQs</span></div><div class="profile-stats"><div><b id="profile-note-count">8</b><small>Notes uploaded</small></div><div><b>12</b><small>Saved resources</small></div><div><b>3</b><small>Connections</small></div></div></div></div></section>
+      <footer>© 2027 StudyShare <span>Built for better learning, together.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
